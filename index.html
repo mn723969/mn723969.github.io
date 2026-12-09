@@ -41,7 +41,8 @@ a:focus-visible,.btn:focus-visible,.shot:focus-visible{outline:3px solid #E7B54A
 .top nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 
 .hero{position:relative;display:grid;grid-template-columns:1fr;gap:40px;padding-top:72px;padding-bottom:104px}
-.hero h1{font:600 clamp(2.6rem,5.6vw,4.75rem)/1.02 var(--serif);letter-spacing:-.02em;margin:0;max-width:16ch;text-wrap:balance}
+.hero h1{font:600 min(4.05rem,calc((100vw - 64px) / 17.4))/1.05 var(--serif);letter-spacing:-.02em;margin:0;white-space:nowrap}
+@media (max-width:720px){.hero h1{white-space:normal;font-size:clamp(2.4rem,10vw,3rem);text-wrap:balance}}
 .actions{display:flex;flex-wrap:wrap;gap:14px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font:600 1rem/1 var(--sans);text-decoration:none;transition:background .15s,border-color .15s}
 .btn.primary{background:var(--cardinal);color:#fff}

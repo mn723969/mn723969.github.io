@@ -73,16 +73,13 @@ a:focus-visible,.btn:focus-visible,.shot:focus-visible{outline:3px solid #E7B54A
 .next{margin:48px 0 96px;padding:44px 48px;background:var(--mist);border-radius:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
 .next .nl{margin:0 0 8px;font-weight:600;font-size:.95rem;color:var(--cardinal)}
 .next h3{font:600 clamp(1.6rem,2.4vw,2rem)/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:0 0 12px;text-wrap:balance}
-.next p{margin:0 0 22px;color:var(--muted);max-width:52ch}
-.next a.more{font-weight:600;color:var(--slate);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--cardinal)}
-.next a.more:hover{color:var(--cardinal)}
-.ghosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.ghost{background:#fff;border:1.5px dashed #AFC0C1;border-radius:10px;padding:10px 10px 14px}
-.ghost:nth-child(2){margin-top:22px}.ghost:nth-child(3){margin-top:44px}
-.ghost i{display:block;height:5px;border-radius:3px;background:#DCE4E4;margin-top:8px}
-.ghost i:first-child{height:22px;margin-top:0;background:#EBCDD2;border-radius:5px}
-.ghost i:nth-child(3){width:70%}.ghost i:nth-child(4){width:85%}
-.ghost b{display:block;height:34px;margin-top:10px;border-radius:6px;background:linear-gradient(90deg,#E4EBEB 0 31%,transparent 31% 34.5%,#E4EBEB 34.5% 65.5%,transparent 65.5% 69%,#E4EBEB 69%)}
+.next p{margin:0;color:var(--muted);max-width:52ch}
+.build{width:100%;max-width:460px;height:auto;justify-self:center;overflow:visible}
+.build .hang{animation:lower 3.2s ease-in-out infinite}
+.build .cable{transform-box:view-box;transform-origin:213px 50px;animation:cable 3.2s ease-in-out infinite}
+@keyframes lower{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+@keyframes cable{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.38)}}
+@media (prefers-reduced-motion:reduce){.build .hang,.build .cable{animation:none}}
 
 /* survey */
 .survey{background:var(--mist);padding:96px 0}
@@ -192,13 +189,38 @@ footer p{margin:0}
           <p class="nl">In progress</p>
           <h3>More county dashboards are on the way</h3>
           <p>We are currently working on county-level dashboards. As they are finalized, they will become available here.</p>
-          <a class="more" href="#ask">Ask about a dashboard for your county</a>
         </div>
-        <div class="ghosts" aria-hidden="true">
-          <div class="ghost"><i></i><i></i><i></i><i></i><b></b></div>
-          <div class="ghost"><i></i><i></i><i></i><i></i><b></b></div>
-          <div class="ghost"><i></i><i></i><i></i><i></i><b></b></div>
-        </div>
+        <svg class="build" viewBox="0 0 440 280" role="img" aria-label="A small crane lowering the last bar into a dashboard chart">
+          <line x1="12" y1="258" x2="428" y2="258" stroke="#C9D4D4" stroke-width="2" stroke-linecap="round"/>
+          <!-- dashboard card -->
+          <rect x="40" y="70" width="240" height="170" rx="10" fill="#fff" stroke="#1F4650" stroke-width="1.5"/>
+          <path d="M50 70h220a10 10 0 0 1 10 10v16H40V80a10 10 0 0 1 10-10z" fill="#9D2235"/>
+          <circle cx="55" cy="83" r="3" fill="#fff" opacity=".7"/><circle cx="65" cy="83" r="3" fill="#fff" opacity=".7"/><circle cx="75" cy="83" r="3" fill="#fff" opacity=".7"/>
+          <rect x="56" y="108" width="96" height="7" rx="3.5" fill="#DCE4E4"/><rect x="56" y="121" width="62" height="7" rx="3.5" fill="#DCE4E4"/>
+          <rect x="64" y="172" width="34" height="54" rx="3" fill="#2A6676"/>
+          <rect x="108" y="150" width="34" height="76" rx="3" fill="#16343C"/>
+          <rect x="152" y="188" width="34" height="38" rx="3" fill="#2A6676"/>
+          <rect x="196" y="140" width="34" height="86" rx="3" fill="none" stroke="#AFC0C1" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="56" y1="226" x2="264" y2="226" stroke="#C3CDCD" stroke-width="1.5"/>
+          <!-- crane -->
+          <rect x="316" y="248" width="44" height="12" rx="3" fill="#16343C"/>
+          <rect x="330" y="42" width="16" height="208" fill="none" stroke="#E0A526" stroke-width="2.5"/>
+          <path d="M330 42l16 26-16 26 16 26-16 26 16 26-16 26 16 26-16 26" fill="none" stroke="#E0A526" stroke-width="2"/>
+          <path d="M338 42V16M338 16L190 36M338 16L380 36" stroke="#16343C" stroke-width="1.5" fill="none"/>
+          <rect x="172" y="36" width="212" height="10" fill="none" stroke="#E0A526" stroke-width="2.5"/>
+          <path d="M172 46l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10" fill="none" stroke="#E0A526" stroke-width="1.6"/>
+          <rect x="366" y="46" width="20" height="18" rx="2" fill="#16343C"/>
+          <rect x="346" y="58" width="20" height="18" rx="3" fill="#E0A526"/><rect x="350" y="62" width="10" height="7" rx="1.5" fill="#fff" opacity=".85"/>
+          <rect x="205" y="46" width="16" height="6" rx="2" fill="#16343C"/>
+          <line class="cable" x1="213" y1="50" x2="213" y2="92" stroke="#16343C" stroke-width="1.5"/>
+          <g class="hang">
+            <path d="M213 92v5a4 4 0 1 1-4 4" fill="none" stroke="#16343C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M200 112L213 99 226 112" fill="none" stroke="#16343C" stroke-width="1.2"/>
+            <rect x="196" y="112" width="34" height="86" rx="3" fill="#9D2235"/>
+          </g>
+          <!-- cone -->
+          <path d="M284 258l8-30 8 30z" fill="#E0A526"/><path d="M287.5 245h9l1.3 5h-11.6z" fill="#fff"/><rect x="280" y="256" width="24" height="4" rx="1.5" fill="#16343C"/>
+        </svg>
       </div>
     </div>
   </section>

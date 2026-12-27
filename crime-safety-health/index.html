@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arkansas Crime, Public Safety, and Health Dashboard</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Statewide survey results on fear of crime, trust in police, criminal legal contact, material hardship, and health among Black and White adults in Arkansas.">
 <style>
@@ -263,15 +265,81 @@ table.dt td.num{text-align:right; font-variant-numeric:tabular-nums; white-space
 .selfnote{margin:0 0 14px;color:var(--text-secondary);font-size:.95rem}
 .li .lt b{white-space:nowrap}
 @media (forced-colors:active){ .bar,.seg-s,.sw{forced-color-adjust:none} }
+
+/* ==== embedded look: reads as part of the survey page, not a separate site ==== */
+.viz-root{--slate:#16343C;--mist:#EEF3F2;--border:#D3DDDC;--grid:#E4EAE9;--surface-2:#EEF3F2;--text-primary:#1A2A30;--text-secondary:#4A5D63;--text-muted:#4A5D63;--sig:#16343C;--serif:"Source Serif 4",Georgia,serif;font-family:"Public Sans",Arial,sans-serif;max-width:none;padding:2px 2px 24px}
+.tabs{background:none;margin:0;padding:0;gap:4px 26px;flex-wrap:wrap;overflow:visible;box-shadow:none;border-bottom:2px solid var(--border)}
+.tab,.tab:hover{background:none;color:var(--text-secondary);font-weight:600;font-size:1.02rem;padding:10px 0 12px;border:0;border-bottom:4px solid transparent;border-radius:0;margin-bottom:-2px}
+.tab:hover{color:#000}
+.tab[aria-selected="true"]{color:var(--brand);background:none;border-bottom-color:var(--brand)}
+.tab:focus-visible{outline:3px solid #3E94AA;outline-offset:2px}
+.filters{position:static;border:0;padding:22px 0 0}
+.flabel{text-transform:none;letter-spacing:0;font-size:.95rem}
+.topic-intro{max-width:none;margin:16px 0 8px}
+.ib{background:#FFF;color:var(--brand);border:1.5px solid #D9B3BA;font-weight:600;font-size:.84rem}
+.ib .ii{background:var(--brand);color:#FFF}
+.ib:hover,.ib[aria-expanded="true"]{background:var(--brand);border-color:var(--brand);color:#FFF}
+.ib:hover .ii,.ib[aria-expanded="true"] .ii{background:#FFF;color:var(--brand)}
+.ib.sm,.ib.sm:hover,.ib.sm[aria-expanded="true"]{background:none;border-color:transparent}
+.ib.sm .ii{background:#FFF;color:var(--brand)}
+.ib.sm:hover .ii,.ib.sm[aria-expanded="true"] .ii{background:var(--brand);color:#FFF}
+.ibox{border-top:0;border-radius:14px;padding:18px 20px 16px;box-shadow:0 18px 44px -10px rgba(22,52,60,.42),0 0 0 1px var(--border)}
+.ibox h4{font-family:var(--serif);font-size:1.25rem}
+.sub{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600}
+.lens{background:var(--mist);color:var(--text-primary);border-radius:14px;padding:22px 24px;margin:26px 0 0;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:28px}
+.lens b{font:600 1.35rem/1.2 var(--serif)}
+.lens p{color:var(--text-secondary);font-size:.95rem}
+.lchips{display:flex;flex-wrap:wrap;gap:8px}
+.lchip,.lchip:hover{background:#FFF;color:var(--text-primary);border:1.5px solid #C5D2D1;border-radius:999px;padding:8px 15px;font-size:.92rem}
+.lchip:hover{border-color:var(--slate)}
+.lchip[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#FFF;font-weight:600}
+.hl{border-left:0;background:none;padding:0;margin:36px 0 0}
+.hl h2{font:600 1.7rem/1.2 var(--serif);margin:0 0 10px}
+.hl ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}
+.hl li{margin:0;padding:15px 0;border-top:1px solid var(--border)}
+.ov2{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:12px 44px;margin-top:44px;padding-top:32px;border-top:2px solid var(--text-primary)}
+.ov-head{display:block;border:0;margin:0;padding:0}
+.ov-head>.ic{display:none}
+.ov-head h2{font:600 1.7rem/1.15 var(--serif)}
+.ov-head p{margin:8px 0 14px;font-size:1rem;line-height:1.5}
+.ov-head>a{display:inline-block;margin-top:16px;white-space:normal}
+.ov2>.selfnote{grid-column:2}
+.ov2>.selfnote~.ov-cards{grid-column:2}
+.ov-cards{gap:28px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));align-items:start}
+.kcard{box-shadow:none;border-radius:0;overflow:visible;background:none}
+.kbar{display:none}
+.kbody{padding:0}
+.kbody h3{font-size:1.05rem;line-height:1.35;min-height:0;margin:0 0 8px}
+.kbody .ibrow{order:9;margin:14px 0 0}
+.kbig.solo,.kbig{font:600 3.5rem/1 var(--serif);text-align:left;margin:4px 0 0;padding:0;letter-spacing:-.02em}
+.kcap.solo,.kcap{font-family:inherit;font-size:1rem;text-align:left;margin:6px 0 0;padding:0;color:var(--text-secondary)}
+.kten{display:none}
+.kst{text-align:left;font-size:1rem;margin:4px 0 0;padding:0}
+.lst{gap:11px;margin:4px 0 0;flex:none}
+.li .lt{font-size:.97rem;margin-bottom:4px}
+.li .lt b{font-size:1.05rem}
+.lbar,.lbar .mb{border-radius:3px}
+.lbar{height:10px;background:var(--mist)}
+.kfoot{margin:10px 0 0;padding:0;font-size:.86rem}
+.card{border:1px solid var(--border);border-radius:14px;padding:24px 24px 18px}
+.card h3{font:600 1.35rem/1.25 var(--serif);margin:.2rem 0 .5rem}
+.grid{align-items:start}
+.pick summary{font-size:1rem}
+.methods{max-width:none}
+.methods>p,.methods>ul{max-width:86ch}
+.methods h2{font:600 1.55rem/1.2 var(--serif);margin:36px 0 8px}
+.about-band{border-color:var(--border)}
+.about-band b{font-family:var(--serif);color:var(--slate)}
+.about-band span{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500}
+.tg{border:0;border-radius:14px;padding:18px}
+.ftr{font-size:.9rem}
+@media (max-width:900px){.ov2{grid-template-columns:minmax(0,1fr);gap:24px}.ov2>.selfnote,.ov2>.selfnote~.ov-cards{grid-column:1}.lens{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media (max-width:620px){.viz-root{padding:0 12px 20px}.tabs{margin:0;padding:0;gap:0 20px}.tab{padding:8px 0 9px;font-size:.98rem}.lens{padding:18px 16px}.lchips{display:flex}.kbig.solo{font-size:3rem}.card{padding:18px 14px 14px}}
 </style>
 </head>
 <body>
 <div class="viz-root" id="app">
-  <header class="hdr">
-    <a class="back" href="https://arkansasheal.org/" target="_top">← All HEAL dashboards</a>
-    <h1>Arkansas Crime, Public Safety, and Health Dashboard</h1>
-    <p class="lede">This dashboard presents general trends from the Arkansas Crime, Public Safety, and Health Survey, a statewide survey of Black and White adults conducted from December 2023 to March 2024. Explore Arkansans’ perspectives on crime and police, their experiences with the criminal legal system and material hardship, and how these factors relate to health disparities among Black and White adults in Arkansas.</p>
-  </header>
+  <h1 class="sr">Findings from the Arkansas Crime, Public Safety, and Health Survey</h1>
   <nav class="tabs" role="tablist" aria-label="Dashboard sections" id="tabs"></nav>
   <div class="filters" id="filters" role="region" aria-label="Filters">
     <div class="fgroup">
@@ -874,26 +942,18 @@ function kcard(c, tid, i){
   } else {
     body = miniRows(GROUPS[c.g].levels.map(l=>[l.label, c.m, get('all',c.g,l.v,c.m), false, null]))+'<p class="kfoot">Percent of all Arkansas adults in each group.</p>';
   }
-  return '<article class="kcard"><div class="kbar">'+esc(c.sub)+'</div><div class="kbody"><h3>'+esc(c.title)+'</h3><div class="ibrow">'+ibBtn('ov:'+tid+':'+i)+'</div>'+body+'</div><button class="more" data-go="'+tid+'">View more <small>+'+t.blocks.length+'</small></button></article>';
+  return '<article class="kcard"><div class="kbar">'+esc(c.sub)+'</div><div class="kbody"><h3>'+esc(c.title)+'</h3><div class="ibrow">'+ibBtn('ov:'+tid+':'+i)+'</div>'+body+'</div></article>';
 }
 function statBand(items){
   return '<div class="about-band" role="list">'+items.map(([b,t])=>'<div class="af" role="listitem"><b>'+esc(String(b))+'</b><span>'+esc(t)+'</span></div>').join('')+'</div>';
 }
 function renderOverview(){
-  const link = id => '<a href="#'+id+'" data-go="'+id+'">'+esc(TABS.find(x=>x[0]===id)[1])+'</a>';
-  let h = '<section class="about-dash"><h2>About the dashboard</h2><p>The Overview summarizes statewide results. The five topic tabs ('+TOPICS.map(t=>link(t.id)).join(', ')+') show each measure by the group you choose. Select any <b>i</b> button for a plain-language explanation of what a pattern means.</p></section>'+
-    statBand([[META.n_total.toLocaleString(), 'Adults surveyed'],
-     [META.n_black.toLocaleString(), 'Black adults'],
-     [META.n_white.toLocaleString(), 'White adults'],
-     [META.counties, 'Counties represented'],
-     ['2023–24', 'Fielded Dec–Mar']])+
-    '<div class="about-link">'+ibBtn('read','How to read these numbers')+'<a href="#methods" data-go="methods">About the survey and methods →</a></div>'+
-    '<div class="lens"><div><b>Viewing: '+esc(LENS[state.lens][2])+'</b><p>Pick a group to see the numbers on this page for that group. To compare by race, use the topic tabs.</p></div><div class="lchips" role="group" aria-label="Pick a group">'+LENS.map((l,i)=>'<button class="lchip" type="button" data-lens="'+i+'" aria-pressed="'+(i===state.lens)+'">'+esc(l[2])+'</button>').join('')+'</div></div>'+
-    '<section class="hl"><h2>'+(lensOn()?'What stands out for '+esc(lensPh()):'Key findings')+' '+ibBtn('find')+'</h2><ul>'+findings().map(x=>'<li>'+x+'</li>').join('')+'</ul></section>';
+  let h = '<div class="lens"><div><b>Viewing: '+esc(LENS[state.lens][2])+'</b><p>Pick a group to see the numbers on this page for that group. To compare by race, use the topic tabs.</p></div><div class="lchips" role="group" aria-label="Pick a group">'+LENS.map((l,i)=>'<button class="lchip" type="button" data-lens="'+i+'" aria-pressed="'+(i===state.lens)+'">'+esc(l[2])+'</button>').join('')+'</div></div>'+
+    '<section class="hl"><h2>'+(lensOn()?'What stands out for '+esc(lensPh()):'Key findings')+'</h2>'+ibBtn('find')+'<ul>'+findings().map(x=>'<li>'+x+'</li>').join('')+'</ul></section>';
   TOPICS.forEach(t => {
     const o = OVERVIEW[t.id];
     const shown = o.cards.map((c,i)=>[c,i]).filter(([c])=>c.type==='groups' || !(c.type==='big' ? lensSelf(c.m) : c.items.every(([m])=>lensSelf(m))));
-    h += '<section class="ov2" aria-labelledby="ovh-'+t.id+'"><div class="ov-head">'+icon(t.id)+'<div class="grow"><h2 id="ovh-'+t.id+'">'+esc(t.title)+'</h2><p>'+esc(o.lead)+'</p>'+ibBtn('sec:'+t.id)+'</div><a href="#'+t.id+'" data-go="'+t.id+'">Explore →</a></div>'+(shown.length<o.cards.length?'<p class="selfnote">Some measures in this section are used to define '+esc(lensPh())+', so they are not shown for this group.</p>':'')+(shown.length?'<div class="ov-cards">'+shown.map(([c,i])=>kcard(c,t.id,i)).join('')+'</div>':'')+'</section>';
+    h += '<section class="ov2" aria-labelledby="ovh-'+t.id+'"><div class="ov-head">'+icon(t.id)+'<div class="grow"><h2 id="ovh-'+t.id+'">'+esc(t.title)+'</h2><p>'+esc(o.lead)+'</p>'+ibBtn('sec:'+t.id)+'</div><a href="#'+t.id+'" data-go="'+t.id+'">All '+t.blocks.length+' charts on this topic →</a></div>'+(shown.length<o.cards.length?'<p class="selfnote">Some measures in this section are used to define '+esc(lensPh())+', so they are not shown for this group.</p>':'')+(shown.length?'<div class="ov-cards">'+shown.map(([c,i])=>kcard(c,t.id,i)).join('')+'</div>':'')+'</section>';
   });
   return h;
 }
